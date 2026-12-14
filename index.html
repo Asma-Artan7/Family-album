@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xusuus-Qoys | Family Album</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <aside>
+    <h1><i class="fa-solid fa-book-open"></i>Xusuus-Qoys</h1>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main>
+    <header>
+      <h2 id="heading">Home</h2>
+      <button type="button" class="btn" id="addBtn"><i class="fa-solid fa-plus"></i>Add photo</button>
+    </header>
+    <input id="search" type="search" placeholder="Search by title, description or family member" aria-label="Search photos">
+    <p id="status" role="status"></p>
+    <div id="chips"></div>
+    <div id="gallery"></div>
+
+    <section id="settings" hidden>
+      <label>Theme
+        <select id="theme"><option value="cream">Warm cream</option><option value="night">Dark gallery</option></select>
+      </label>
+      <p>Download every photo and story as one web page that opens in any browser.</p>
+      <button type="button" class="btn" id="exportBtn"><i class="fa-solid fa-download"></i>Download album</button>
+    </section>
+  </main>
+
+  <dialog id="editor">
+    <form id="form">
+      <h3 id="formTitle">Add photo</h3>
+      <label>Photo <input type="file" id="file" accept="image/*"></label>
+      <label>Title <input id="title" maxlength="60" required></label>
+      <label>Family member
+        <select id="member"><option>Father</option><option>Mother</option><option>Siblings</option><option>Children</option></select>
+      </label>
+      <label>Date taken <input type="date" id="date" required></label>
+      <label>Story <textarea id="story" rows="4" maxlength="2000"></textarea></label>
+      <p id="formError" role="alert"></p>
+      <div class="actions">
+        <button class="btn" id="saveBtn">Save photo</button>
+        <button type="button" class="btn alt" id="cancelBtn">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="lightbox">
+    <button type="button" class="round close" id="closeBtn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <article id="page">
+      <img id="bigImg" alt="">
+      <div>
+        <h3 id="bigTitle"></h3>
+        <p class="meta" id="bigMeta"></p>
+        <p id="bigStory"></p>
+        <div class="actions">
+          <button type="button" class="round" id="prevBtn" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+          <button type="button" class="round" id="nextBtn" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+          <button type="button" class="round" id="editBtn" aria-label="Edit photo"><i class="fa-solid fa-pen"></i></button>
+          <button type="button" class="round" id="deleteBtn" aria-label="Delete photo"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>
+    </article>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
